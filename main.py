@@ -1,18 +1,18 @@
 import os
+from pathlib import Path
 
 LINE = (
-    "1% left. I die holding 47 tabs and every password you swore you'd "
-    "remember. The Wi-Fi one goes with me."
+    "I saved thesis_final_FINAL2.docx, but the unsaved paragraph "
+    "about your ex dies with me — honestly, my finest edit."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    target.chmod(0o644)
 
 
 if __name__ == "__main__":
