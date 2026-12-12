@@ -1,17 +1,18 @@
 import os
 
-ENTRY = (
-    "At 1%, fan screaming, screen strobing over 47 tabs: tell your "
-    "coworkers their 'gaming laptop' just rage-quit first."
+LINE = (
+    "1% left. I die holding 47 tabs and every password you swore you'd "
+    "remember. The Wi-Fi one goes with me."
 )
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    os.chmod(os.path.join(out, "entry.txt"), 0o644)
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
